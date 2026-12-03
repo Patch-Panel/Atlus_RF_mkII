@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "author": "AtlasRF",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-s3-devkitc-1", "id": "esp", "top": -9.78, "left": 4.57, "attrs": {} },
+    {
+      "type": "wokwi-ili9341",
+      "id": "lcd",
+      "top": -331.1,
+      "left": 126,
+      "rotate": 90,
+      "attrs": {}
+    },
+    { "type": "wokwi-microsd-card", "id": "sd", "top": 19.43, "left": -201.53, "attrs": {} },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_up",
+      "top": 300,
+      "left": -220,
+      "attrs": { "color": "blue", "label": "UP" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_dn",
+      "top": 300,
+      "left": -160,
+      "attrs": { "color": "blue", "label": "DOWN" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_sel",
+      "top": 300,
+      "left": -100,
+      "attrs": { "color": "green", "label": "SEL" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_sos",
+      "top": 300,
+      "left": -40,
+      "attrs": { "color": "red", "label": "SOS" }
+    },
+    { "type": "wokwi-led", "id": "led_g", "top": 300, "left": 60, "attrs": { "color": "green" } },
+    { "type": "wokwi-resistor", "id": "r_g", "top": 380, "left": 40, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "led_r", "top": 300, "left": 130, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_r",
+      "top": 380,
+      "left": 110,
+      "attrs": { "value": "220" }
+    },
+    { "type": "wokwi-buzzer", "id": "buzzer", "top": 300, "left": 210, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "battery", "top": 300, "left": 290, "attrs": {} },
+    { "type": "chip-gps-neo6m", "id": "chip1", "top": 49.02, "left": 350.4, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "lcd:VCC", "esp:3V3.1", "red", [] ],
+    [ "lcd:GND", "esp:GND.1", "black", [] ],
+    [ "lcd:CS", "esp:10", "yellow", [] ],
+    [ "lcd:RST", "esp:8", "pink", [] ],
+    [ "lcd:D/C", "esp:9", "orange", [] ],
+    [ "lcd:MOSI", "esp:11", "purple", [] ],
+    [ "lcd:SCK", "esp:12", "blue", [] ],
+    [ "lcd:LED", "esp:3V3.2", "red", [] ],
+    [ "lcd:MISO", "esp:13", "green", [] ],
+    [ "sd:VCC", "esp:3V3.1", "red", [] ],
+    [ "sd:GND", "esp:GND.2", "black", [] ],
+    [ "sd:SCK", "esp:12", "blue", [] ],
+    [ "sd:DI", "esp:11", "purple", [] ],
+    [ "sd:DO", "esp:13", "green", [] ],
+    [ "sd:CS", "esp:14", "gold", [] ],
+    [ "btn_up:1.l", "esp:4", "green", [] ],
+    [ "btn_up:2.l", "esp:GND.3", "black", [] ],
+    [ "btn_dn:1.l", "esp:5", "green", [] ],
+    [ "btn_dn:2.l", "esp:GND.3", "black", [] ],
+    [ "btn_sel:1.l", "esp:6", "green", [] ],
+    [ "btn_sel:2.l", "esp:GND.3", "black", [] ],
+    [ "btn_sos:1.l", "esp:7", "red", [] ],
+    [ "btn_sos:2.l", "esp:GND.3", "black", [] ],
+    [ "esp:15", "r_g:1", "green", [] ],
+    [ "r_g:2", "led_g:A", "green", [] ],
+    [ "led_g:C", "esp:GND.4", "black", [] ],
+    [ "esp:18", "r_r:1", "red", [] ],
+    [ "r_r:2", "led_r:A", "red", [] ],
+    [ "led_r:C", "esp:GND.4", "black", [] ],
+    [ "buzzer:1", "esp:GND.4", "black", [] ],
+    [ "buzzer:2", "esp:21", "purple", [] ],
+    [ "battery:VCC", "esp:3V3.2", "red", [] ],
+    [ "battery:GND", "esp:GND.4", "black", [] ],
+    [ "battery:SIG", "esp:1", "orange", [] ],
+    [ "chip1:VCC", "esp:3V3.1", "red", [ "v-96", "h-364.8", "v57.6" ] ],
+    [ "esp:GND.1", "chip1:GND", "black", [ "h0" ] ],
+    [ "esp:17", "chip1:RX", "green", [ "h0" ] ],
+    [ "esp:16", "chip1:TX", "green", [ "h460.75", "v-38.4" ] ]
+  ],
+  "dependencies": {}
+}

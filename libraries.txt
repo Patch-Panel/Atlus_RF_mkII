@@ -1,0 +1,10 @@
+# Wokwi Library List
+# See https://docs.wokwi.com/guides/libraries
+
+# Automatically added based on includes:
+Adafruit GFX Library
+SD
+
+PubSubClient
+TinyGPSPlus
+Adafruit ILI9341
