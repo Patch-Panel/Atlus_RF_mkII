@@ -16,7 +16,7 @@
 // ---------- build options ----------
 #define MY_ID           1
 #define USE_MQTT_RADIO  1
-#define NETWORK_ROOT    "atlasrf-lab-CHANGE-ME"   // must match: mesh_bridge.py --root <same string>
+#define NETWORK_ROOT    "atlasrf-ayush-2026-x83k"   // must match: mesh_bridge.py --root <same string>
 #define MQTT_HOST       "broker.hivemq.com"
 #define MQTT_PORT       1883
 
